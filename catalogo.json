@@ -1,0 +1,38 @@
+{
+  "categorias": [
+    {
+      "nome": "Animações",
+      "titulos": [
+        {
+          "nome": "Big Buck Bunny",
+          "sinopse": "Um coelho gigante e tranquilo decide dar o troco em três roedores encrenqueiros. Trecho. © Blender Foundation, CC BY.",
+          "video": "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
+          "capa": "https://media.w3.org/2010/05/bunny/poster.png"
+        },
+        {
+          "nome": "Sintel",
+          "sinopse": "Uma jovem parte em uma longa busca pelo pequeno dragão que era seu amigo. Trailer. © Blender Foundation, CC BY.",
+          "video": "https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4",
+          "capa": "https://media.w3.org/2010/05/sintel/poster.png"
+        }
+      ]
+    },
+    {
+      "nome": "Natureza",
+      "titulos": [
+        {
+          "nome": "Borboleta",
+          "sinopse": "Vídeo curto de teste com uma borboleta.",
+          "video": "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4",
+          "capa": ""
+        },
+        {
+          "nome": "Abelha",
+          "sinopse": "Vídeo curto de teste com uma abelha.",
+          "video": "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4",
+          "capa": ""
+        }
+      ]
+    }
+  ]
+}
