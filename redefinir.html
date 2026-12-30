@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Luma Play - Recuperar senha</title>
+<style>
+body{margin:0;padding:32px 24px;background:#0F1B2D;color:#fff;font-family:system-ui,sans-serif}
+main{max-width:360px;margin:auto}
+h1{color:#5EE6D0}
+input,button{box-sizing:border-box;width:100%;margin-top:12px;padding:14px;font-size:17px;border:0;border-radius:8px}
+button{background:#5EE6D0;color:#0F1B2D;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>Luma Play</h1>
+<form id="pedir" hidden>
+<p>Digite o e-mail da sua conta para receber o link.</p>
+<input id="email" type="email" placeholder="E-mail" autocomplete="username" required>
+<button>Enviar link</button>
+</form>
+<form id="nova" hidden>
+<p>Escolha a sua nova senha.</p>
+<input id="senha" type="password" placeholder="Nova senha (6 ou mais)" minlength="6" autocomplete="new-password" required>
+<input id="repetir" type="password" placeholder="Repita a senha" minlength="6" autocomplete="new-password" required>
+<button>Salvar senha</button>
+</form>
+<p id="aviso" role="status"></p>
+</main>
+<script>
+const URL_BASE = 'https://fpqsctxilfsfwfyjcktm.supabase.co';
+const CHAVE = 'sb_publishable_VhsuxjWhzYmWGL61eIZc3g_I12iC0nx';
+const $ = id => document.getElementById(id);
+const dados = new URLSearchParams(location.hash.slice(1));
+const token = dados.get('type') === 'recovery' ? dados.get('access_token') : null;
+// Tira o token da barra de endereço.
+history.replaceState(null, '', location.pathname);
+$(token ? 'nova' : 'pedir').hidden = false;
+if (dados.get('error')) $('aviso').textContent = 'Este link venceu. Peça outro.';
+
+function chamar(caminho, metodo, corpo, chaveLogin) {
+  const headers = { apikey: CHAVE, 'Content-Type': 'application/json' };
+  if (chaveLogin) headers.Authorization = 'Bearer ' + chaveLogin;
+  return fetch(URL_BASE + caminho, { method: metodo, headers, body: JSON.stringify(corpo) });
+}
+
+$('pedir').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('aviso').textContent = 'Aguarde...';
+  try {
+    const volta = encodeURIComponent(location.origin + location.pathname);
+    const r = await chamar('/auth/v1/recover?redirect_to=' + volta, 'POST',
+      { email: $('email').value.trim() });
+    $('aviso').textContent = r.ok
+      ? 'Se a conta existir, o link chega no seu e-mail em alguns minutos.'
+      : 'Não foi possível enviar agora. Tente mais tarde.';
+  } catch (erro) { $('aviso').textContent = 'Sem conexão.'; }
+});
+
+$('nova').addEventListener('submit', async e => {
+  e.preventDefault();
+  if ($('senha').value !== $('repetir').value) {
+    $('aviso').textContent = 'As senhas estão diferentes.';
+    return;
+  }
+  $('aviso').textContent = 'Aguarde...';
+  try {
+    const r = await chamar('/auth/v1/user', 'PUT', { password: $('senha').value }, token);
+    $('nova').hidden = r.ok;
+    $('aviso').textContent = r.ok
+      ? 'Senha trocada. Agora entre na TV com a nova senha.'
+      : 'Não foi possível trocar. Use uma senha diferente da anterior ou peça outro link.';
+  } catch (erro) { $('aviso').textContent = 'Sem conexão.'; }
+});
+</script>
+</body>
+</html>
