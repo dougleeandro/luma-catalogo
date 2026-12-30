@@ -33,6 +33,39 @@
           "capa": ""
         }
       ]
+    },
+    {
+      "nome": "Séries de teste",
+      "tipo": "series",
+      "titulos": [
+        {
+          "nome": "Jardim",
+          "sinopse": "Série de teste com dois vídeos curtos.",
+          "capa": "",
+          "episodios": [
+            {
+              "nome": "Episódio 1",
+              "video": "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4"
+            },
+            {
+              "nome": "Episódio 2",
+              "video": "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Canais de teste",
+      "tipo": "tv",
+      "titulos": [
+        {
+          "nome": "Canal Teste",
+          "sinopse": "Transmissão de demonstração.",
+          "capa": "",
+          "video": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+        }
+      ]
     }
   ]
 }
