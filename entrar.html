@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Luma Play - Entrar na TV</title>
+<style>
+body{margin:0;padding:32px 24px;background:#0F1B2D;color:#fff;font-family:system-ui,sans-serif}
+main{max-width:360px;margin:auto}
+h1{color:#5EE6D0}
+input,button{box-sizing:border-box;width:100%;margin-top:12px;padding:14px;font-size:17px;border:0;border-radius:8px}
+button{background:#5EE6D0;color:#0F1B2D;font-weight:700}
+#numero{font-size:40px;font-weight:800;letter-spacing:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>Luma Play</h1>
+<div id="tela">
+<p>Confira se a sua TV mostra este número:</p>
+<p id="numero">----</p>
+<p>Se o número for diferente, ou se outra pessoa te mandou este link, feche a página.</p>
+<form id="form">
+<input id="email" type="email" placeholder="E-mail" autocomplete="username" required>
+<input id="senha" type="password" placeholder="Senha" autocomplete="current-password" required>
+<button id="botao">Liberar minha TV</button>
+</form>
+</div>
+<p id="aviso" role="status"></p>
+</main>
+<script>
+const URL_BASE = 'https://fpqsctxilfsfwfyjcktm.supabase.co';
+const CHAVE = 'sb_publishable_VhsuxjWhzYmWGL61eIZc3g_I12iC0nx';
+const $ = id => document.getElementById(id);
+const codigo = new URLSearchParams(location.hash.slice(1)).get('c') || '';
+
+if (/^[0-9a-f]{32}$/.test(codigo)) {
+  $('numero').textContent =
+    String(parseInt(codigo.slice(0, 6), 16) % 10000).padStart(4, '0');
+} else {
+  $('tela').hidden = true;
+  $('aviso').textContent = 'Abra esta página lendo o QR code que aparece na TV.';
+}
+
+async function enviar(caminho, corpo, token) {
+  const headers = { apikey: CHAVE, 'Content-Type': 'application/json' };
+  if (token) headers.Authorization = 'Bearer ' + token;
+  const r = await fetch(URL_BASE + caminho,
+    { method: 'POST', headers, body: JSON.stringify(corpo) });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('botao').disabled = true;
+  $('aviso').textContent = 'Aguarde...';
+  let token;
+  try {
+    token = (await enviar('/auth/v1/token?grant_type=password',
+      { email: $('email').value.trim(), password: $('senha').value })).access_token;
+  } catch (erro) {
+    $('aviso').textContent = 'E-mail ou senha incorretos, ou sem conexão.';
+    $('botao').disabled = false;
+    return;
+  }
+  try {
+    const ok = await enviar('/rest/v1/rpc/aprovar_tv', { p_codigo: codigo }, token);
+    $('tela').hidden = ok;
+    $('aviso').textContent = ok
+      ? 'Pronto! A TV vai abrir em alguns segundos.'
+      : 'Este código venceu. Leia o novo QR code na TV.';
+  } catch (erro) {
+    $('aviso').textContent = 'Não foi possível liberar a TV. Tente de novo.';
+  }
+  $('botao').disabled = false;
+});
+</script>
+</body>
+</html>
