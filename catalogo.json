@@ -1,41 +1,73 @@
 {
   "categorias": [
     {
-      "nome": "Animações",
+      "nome": "Filmes de comédia",
+      "tipo": "filmes",
       "titulos": [
         {
           "nome": "Big Buck Bunny",
           "sinopse": "Um coelho gigante e tranquilo decide dar o troco em três roedores encrenqueiros. Trecho. © Blender Foundation, CC BY.",
           "video": "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
-          "capa": "https://media.w3.org/2010/05/bunny/poster.png"
-        },
-        {
-          "nome": "Sintel",
-          "sinopse": "Uma jovem parte em uma longa busca pelo pequeno dragão que era seu amigo. Trailer. © Blender Foundation, CC BY.",
-          "video": "https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4",
-          "capa": "https://media.w3.org/2010/05/sintel/poster.png"
+          "capa": "https://media.w3.org/2010/05/bunny/poster.png",
+          "generos": [
+            "animação",
+            "comédia",
+            "animais"
+          ],
+          "trailer": "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
+          "fundo": "https://raw.githubusercontent.com/dougleeandro/luma-catalogo/refs/heads/main/coelho.jpg"
         }
       ]
     },
     {
-      "nome": "Natureza",
+      "nome": "Filmes de aventura",
+      "tipo": "filmes",
+      "titulos": [
+        {
+          "nome": "Sintel",
+          "sinopse": "Uma jovem parte em uma longa busca pelo pequeno dragão que era seu amigo. Trailer. © Blender Foundation, CC BY.",
+          "video": "https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4",
+          "capa": "https://media.w3.org/2010/05/sintel/poster.png",
+          "generos": [
+            "animação",
+            "aventura",
+            "fantasia"
+          ],
+          "trailer": "https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4",
+          "fundo": "https://raw.githubusercontent.com/dougleeandro/luma-catalogo/refs/heads/main/sintel.jpg"
+        }
+      ]
+    },
+    {
+      "nome": "Filmes de natureza",
+      "tipo": "filmes",
       "titulos": [
         {
           "nome": "Borboleta",
           "sinopse": "Vídeo curto de teste com uma borboleta.",
           "video": "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4",
-          "capa": ""
+          "capa": "",
+          "generos": [
+            "natureza",
+            "animais"
+          ],
+          "trailer": "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4"
         },
         {
           "nome": "Abelha",
           "sinopse": "Vídeo curto de teste com uma abelha.",
           "video": "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4",
-          "capa": ""
+          "capa": "",
+          "generos": [
+            "natureza",
+            "animais"
+          ],
+          "trailer": "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4"
         }
       ]
     },
     {
-      "nome": "Séries de teste",
+      "nome": "Séries de natureza",
       "tipo": "series",
       "titulos": [
         {
@@ -51,7 +83,12 @@
               "nome": "Episódio 2",
               "video": "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4"
             }
-          ]
+          ],
+          "generos": [
+            "natureza",
+            "animais"
+          ],
+          "trailer": "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4"
         }
       ]
     },
@@ -63,7 +100,10 @@
           "nome": "Canal Teste",
           "sinopse": "Transmissão de demonstração.",
           "capa": "",
-          "video": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+          "video": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+          "generos": [
+            "ao vivo"
+          ]
         }
       ]
     }
