@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Luma Play - Confirmação de e-mail</title>
+<style>
+body{margin:0;padding:64px 24px;background:#0F1B2D;color:#fff;font-family:system-ui,sans-serif;text-align:center}
+main{max-width:360px;margin:auto}
+h1{color:#5EE6D0}
+h2{font-weight:500}
+p{color:#c5d0e0;line-height:1.5}
+</style>
+</head>
+<body>
+<main>
+<h1>Luma Play</h1>
+<h2 id="titulo">Confirmação de e-mail</h2>
+<p id="texto">Abra o link que enviamos para o seu e-mail.</p>
+</main>
+<script>
+const dados = new URLSearchParams(location.hash.slice(1));
+// Tira o token da barra de endereço. Esta página não usa o token.
+history.replaceState(null, '', location.pathname);
+function mostrar(titulo, texto) {
+  document.getElementById('titulo').textContent = titulo;
+  document.getElementById('texto').textContent = texto;
+}
+if (dados.get('error')) {
+  mostrar('Este link não vale mais',
+    'Ele venceu ou já foi usado. Tente entrar no Luma Play com seu e-mail e senha.');
+} else if (dados.get('access_token')) {
+  mostrar('E-mail confirmado!',
+    'Volte para o Luma Play e clique em Entrar com seu e-mail e senha.');
+}
+</script>
+</body>
+</html>
